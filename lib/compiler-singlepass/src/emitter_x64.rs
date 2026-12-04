@@ -195,6 +195,7 @@ pub trait EmitterX64 {
     fn emit_vblendvps(&mut self, src1: XMM, src2: XMMOrMemory, mask: XMM, dst: XMM);
     fn emit_vblendvpd(&mut self, src1: XMM, src2: XMMOrMemory, mask: XMM, dst: XMM);
 
+    fn emit_test_gpr_32(&mut self, reg: GPR);
     fn emit_test_gpr_64(&mut self, reg: GPR);
 
     fn emit_ud2(&mut self);
@@ -1844,6 +1845,10 @@ impl EmitterX64 for AssemblerX64 {
                 dynasm!(self ; cvttsd2si Rq(dst as u8), [Rq(base as u8) + disp])
             }
         }
+    }
+
+    fn emit_test_gpr_32(&mut self, reg: GPR) {
+        dynasm!(self ; test Rd(reg as u8), Rd(reg as u8));
     }
 
     fn emit_test_gpr_64(&mut self, reg: GPR) {
