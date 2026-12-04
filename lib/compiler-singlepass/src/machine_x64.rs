@@ -2629,7 +2629,7 @@ impl Machine for MachineX86_64 {
             let zero_path = self.assembler.get_label();
             let end = self.assembler.get_label();
 
-            self.assembler.emit_test_gpr_64(src);
+            self.assembler.emit_test_gpr_32(src);
             self.assembler.emit_jmp(Condition::Equal, zero_path);
             self.assembler
                 .emit_bsr(Size::S32, Location::GPR(src), Location::GPR(dst));
@@ -2678,7 +2678,7 @@ impl Machine for MachineX86_64 {
             let zero_path = self.assembler.get_label();
             let end = self.assembler.get_label();
 
-            self.assembler.emit_test_gpr_64(src);
+            self.assembler.emit_test_gpr_32(src);
             self.assembler.emit_jmp(Condition::Equal, zero_path);
             self.assembler
                 .emit_bsf(Size::S32, Location::GPR(src), Location::GPR(dst));
